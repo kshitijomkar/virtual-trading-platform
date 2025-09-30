@@ -1,0 +1,27 @@
+# Dependency directories
+/node_modules/
+/frontend/node_modules/
+
+# Build output
+/backend/target/
+/frontend/.next/
+/frontend/out/
+
+# Environment variables (CRITICAL)
+.env
+.env.*
+!.env.example
+/backend/.env
+/frontend/.env.local
+
+# IDE and OS files
+.vscode/
+.idea/
+*.iml
+*.log
+.DS_Store
+
+# Maven files
+.mvn/
+mvnw
+mvnw.cmd
