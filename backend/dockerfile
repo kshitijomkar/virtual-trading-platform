@@ -1,0 +1,26 @@
+# === STAGE 1: Build the JAR ===
+FROM openjdk:17-jdk-slim AS build
+WORKDIR /app
+
+# Copy the build tool files and source code
+# Assuming you use Maven and have a pom.xml
+COPY pom.xml .
+COPY src ./src
+
+# Build the Spring Boot application (creates the JAR)
+RUN ./mvnw clean package -DskipTests
+
+# === STAGE 2: Create the Final Production Image ===
+FROM openjdk:17-jre-slim
+WORKDIR /app
+
+# Copy the packaged JAR from the build stage
+COPY --from=build /app/target/*.jar app.jar
+
+# Spring Boot default port is 8080. Render uses the PORT environment variable.
+# We map the internal 8080 to the dynamic Render PORT.
+ENV PORT 8080
+EXPOSE 8080
+
+# The command to start your application
+ENTRYPOINT ["java", "-jar", "app.jar"]
